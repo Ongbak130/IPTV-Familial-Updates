@@ -10,4 +10,4 @@ test('reject drafts, malformed assets, external URLs, and incomplete releases',(
 test('fallback matches verified releases and excludes Hub',()=>{assert.equal(fallback.android.version,'1.4.2-beta197');assert.equal(fallback.windows.version,'0.2.39');assert.ok(!('hub' in fallback));});
 test('never replaces a verified fallback with an older version', async()=>{const {currentReleases}=await import('./releases.js'); const s=currentReleases([android(196),windows(38)]);assert.equal(s.android.version,'1.4.2-beta197');assert.equal(s.windows.version,'0.2.39');});
 
-test('Windows always opens the Microsoft Store, not a GitHub executable',()=>{const selected=selectReleases([windows(40)]);assert.equal(selected.windows.download,'https://apps.microsoft.com/detail/9N11ZZ0QRRQS');assert.equal(fallback.windows.download,selected.windows.download);});
+test('Windows always opens the Microsoft Store, not a GitHub executable',()=>{const selected=selectReleases([windows(40)]);assert.equal(selected.windows.download,'https://apps.microsoft.com/detail/9n11zz0qrrqs?hl=fr-CA&gl=CA');assert.equal(fallback.windows.download,selected.windows.download);});
