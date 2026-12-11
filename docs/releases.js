@@ -1,7 +1,7 @@
 const repo = 'Ongbak130/IPTV-Familial-Updates';
 const base = 'https://github.com/' + repo + '/releases/';
 export const api = 'https://api.github.com/repos/' + repo + '/releases';
-export const windowsStore = 'https://apps.microsoft.com/detail/9N11ZZ0QRRQS';
+export const windowsStore = 'https://apps.microsoft.com/detail/9n11zz0qrrqs?hl=fr-CA&gl=CA';
 function entry(kind, tag, version, installer, source, rank) {
   return {kind, version, rank, download: base + 'download/' + tag + '/' + installer,
     source: base + 'download/' + tag + '/' + source, notes: base + 'tag/' + tag};
