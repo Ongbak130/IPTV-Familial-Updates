@@ -40,3 +40,8 @@ export function makeAppLink(invite) {
   if (!parseInvitationFragment(fragment)) throw new Error('Invalid invitation');
   return 'iptvfamilial://invite?' + fragment;
 }
+
+export function makeOfficialLanding(invite) {
+  const root = "https://iptvfamilial.ngrok.app/invite/";
+  return invite ? root + "#" + makeAppLink(invite).split("?")[1] : root;
+}

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {parseInvitationFragment, makeAppLink} from './invite.mjs';
+import {parseInvitationFragment, makeAppLink, makeOfficialLanding} from './invite.mjs';
 
 const pin = 'a'.repeat(64);
 const token = 'b'.repeat(64);
@@ -33,4 +33,14 @@ test('the server-visible path does not include the invitation token', () => {
   assert.equal(url.search, '');
   assert.ok(!url.pathname.includes(token));
   assert.ok(!url.origin.includes(token));
+});
+
+test('legacy invitation forwards only the validated fragment to the official site',()=>{
+  const url=new URL(makeOfficialLanding(parseInvitationFragment('#'+valid)));
+  assert.equal(url.origin,'https://iptvfamilial.ngrok.app');
+  assert.equal(url.pathname,'/invite/');
+  assert.equal(url.search,'');
+  assert.equal(url.hash,'#'+valid);
+  assert.equal(makeOfficialLanding(null),'https://iptvfamilial.ngrok.app/invite/');
+  assert.throws(()=>makeOfficialLanding({...parseInvitationFragment('#'+valid),host:'localhost'}));
 });

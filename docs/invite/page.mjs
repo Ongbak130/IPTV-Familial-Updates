@@ -1,13 +1,15 @@
-import {parseInvitationFragment, makeAppLink} from './invite.mjs';
+import {parseInvitationFragment, makeAppLink, makeOfficialLanding} from './invite.mjs';
 
 const invite = parseInvitationFragment(window.location.hash);
+// Legacy links remain usable; only the validated fragment is forwarded.
+window.location.replace(makeOfficialLanding(invite));
 const status = document.getElementById('state');
 if (!invite) {
   status.textContent = 'Invitation invalide ou incomplète.';
   document.getElementById('invalid').classList.remove('hidden');
 } else {
   const appLink = makeAppLink(invite);
-  const shareLink = window.location.href;
+  const shareLink = appLink;
   const link = document.getElementById('open');
   link.href = appLink;
   link.addEventListener('click', () => {

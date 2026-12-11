@@ -9,7 +9,7 @@ Official download website: https://iptvfamilial.ngrok.app/
 - Android / Android TV / Fire TV / Onn: https://iptvfamilial.ngrok.app/download/android
 - Windows Player: https://iptvfamilial.ngrok.app/download/windows
 - Hub Domicile: coming soon on the website. No public download button for the Hub.
-- Existing invitations retain their original address for installed-client compatibility.
+- New invitation landing: https://iptvfamilial.ngrok.app/invite/ . Legacy landing pages forward the validated fragment to the official site; release archives remain on GitHub.
 
 Release archives, corresponding source code and licence notices: https://github.com/Ongbak130/IPTV-Familial-Updates/releases
 
