@@ -11,3 +11,38 @@ test('fallback matches verified releases and excludes Hub',()=>{assert.equal(fal
 test('never replaces a verified fallback with an older version', async()=>{const {currentReleases}=await import('./releases.js'); const s=currentReleases([android(196),windows(38)]);assert.equal(s.android.version,'1.4.2-beta197');assert.equal(s.windows.version,'0.2.39');});
 
 test('Windows always opens the Microsoft Store, not a GitHub executable',()=>{const selected=selectReleases([windows(40)]);assert.equal(selected.windows.download,'https://apps.microsoft.com/detail/9n11zz0qrrqs?hl=fr-CA&gl=CA');assert.equal(fallback.windows.download,selected.windows.download);});
+
+import {readFileSync} from 'node:fs';
+const portalHtml=readFileSync(new URL('./index.html',import.meta.url),'utf8');
+const stable='https://iptvfamilial.ngrok.app/download/';
+test('portal keeps permanent download routes in its HTML, sources and Store remain available, Hub coming soon',()=>{
+  for(const kind of ['android','windows']){
+    assert.match(portalHtml,new RegExp('id="'+kind+'-download"[^>]*href="'+stable.replaceAll('.','\\.')+kind+'"'));
+    assert.match(portalHtml,new RegExp('id="'+kind+'-source"[^>]*href="https://github\\.com/'));
+  }
+  assert.match(portalHtml,/href="https:\/\/apps\.microsoft\.com\/detail\//);
+  assert.match(portalHtml,/Prochainement/);
+  assert.doesNotMatch(portalHtml,/\/download\/hub|href="[^"]*Hub-Domicile-Setup/);
+});
+test('portal catalogue refresh never overwrites official download links',async()=>{
+  const ids=['release-status',...['android','windows'].flatMap(k=>['version','download','source','notes'].map(f=>k+'-'+f))];
+  const elements=new Map(ids.map(id=>[id,{textContent:'',href:''}]));
+  for(const k of ['android','windows']) elements.get(k+'-download').href=stable+k;
+  const previousDocument=globalThis.document, previousFetch=globalThis.fetch;
+  try{
+    globalThis.document={getElementById:id=>{assert.ok(elements.has(id));return elements.get(id);}};
+    globalThis.fetch=async url=>{assert.ok(url.startsWith('https://api.github.com/'));return {ok:true,json:async()=>[android(198),windows(40)]};};
+    await import('./portal.js?download-test');
+    await new Promise(resolve=>setImmediate(resolve));
+    assert.equal(elements.get('android-version').textContent,'1.4.2-beta198');
+    assert.equal(elements.get('windows-version').textContent,'0.2.40');
+    for(const k of ['android','windows']){
+      assert.equal(elements.get(k+'-download').href,stable+k);
+      assert.match(elements.get(k+'-source').href,/SOURCE\.zip$/);
+      assert.match(elements.get(k+'-notes').href,/\/releases\/tag\//);
+    }
+  }finally{
+    if(previousDocument===undefined)delete globalThis.document;else globalThis.document=previousDocument;
+    globalThis.fetch=previousFetch;
+  }
+});

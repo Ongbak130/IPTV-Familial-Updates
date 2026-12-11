@@ -4,7 +4,14 @@ This repository contains public Android APK releases and the **complete correspo
 
 **Licence:** GPL-3.0. IPTV Familial is a derivative of IPVIO Stream and contains third-party GPL-3.0 components. The source archive, license, build scripts and third-party notices are included as a download beside every APK in each release.
 
-Releases: https://github.com/Ongbak130/IPTV-Familial-Updates/releases
+Official download website: https://iptvfamilial.ngrok.app/
+
+- Android / Android TV / Fire TV / Onn: https://iptvfamilial.ngrok.app/download/android
+- Windows Player: https://iptvfamilial.ngrok.app/download/windows
+- Hub Domicile: coming soon on the website. No public download button for the Hub.
+- Existing invitations retain their original address for installed-client compatibility.
+
+Release archives, corresponding source code and licence notices: https://github.com/Ongbak130/IPTV-Familial-Updates/releases
 
 For each release, download:
 - `IPTV-Familial-BETA-N.apk` for Android / Fire TV / Onn
