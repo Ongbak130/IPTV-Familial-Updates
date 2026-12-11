@@ -1,14 +1,16 @@
 const repo = 'Ongbak130/IPTV-Familial-Updates';
 const base = 'https://github.com/' + repo + '/releases/';
 export const api = 'https://api.github.com/repos/' + repo + '/releases';
+export const windowsStore = 'https://apps.microsoft.com/detail/9N11ZZ0QRRQS';
 function entry(kind, tag, version, installer, source, rank) {
   return {kind, version, rank, download: base + 'download/' + tag + '/' + installer,
     source: base + 'download/' + tag + '/' + source, notes: base + 'tag/' + tag};
 }
-export const fallback = {
+const reference = {
   android: entry('android','v1.4.2-beta197','1.4.2-beta197','IPTV-Familial-BETA-197.apk','IPTV-Familial-BETA-197-SOURCE.zip',[1,4,2,197]),
   windows: entry('windows','desktop-v0.2.39','0.2.39','IPTV-Familial-Desktop-Setup-0.2.39.exe','IPTV-Familial-Desktop-0.2.39-SOURCE.zip',[0,2,39])
 };
+export const fallback = {...reference, windows:{...reference.windows,download:windowsStore}};
 function newer(a,b) { for(let i=0;i<a.length;i++) { if(a[i]!==b[i]) return a[i]>b[i]; } return false; }
 export function selectReleases(releases) {
   const chosen = {};
@@ -28,6 +30,7 @@ export function selectReleases(releases) {
     if(!valid(v.download)||!valid(v.source)) continue;
     if(!chosen[v.kind] || newer(v.rank,chosen[v.kind].rank)) chosen[v.kind]=v;
   }
+  if(chosen.windows) chosen.windows.download=windowsStore;
   return chosen;
 }
 export function currentReleases(releases) {
